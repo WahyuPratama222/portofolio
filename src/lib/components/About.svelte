@@ -357,7 +357,7 @@
 					<span class="font-mono text-sm text-white">ls_stack/</span>
 				</div>
 
-				<div class="p-6 [contain-intrinsic-size:auto_900px] [content-visibility:auto] md:p-8">
+				<div class="p-6 md:p-8">
 					<p class="mb-6 font-mono text-sm">
 						<span class="text-text font-medium">wahyu</span><span class="text-matcha/90"
 							>@portfolio:~$</span
