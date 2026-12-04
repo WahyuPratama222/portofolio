@@ -56,8 +56,8 @@ body {
 	opacity: 0;
 	transform: translateY(28px);
 	transition:
-		opacity 0.7s ease-out,
-		transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+		opacity 0.45s ease-out,
+		transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.revealed {
@@ -74,45 +74,6 @@ body {
 	from {
 		opacity: 0;
 		transform: translateY(18px);
-	}
-}
-
-/* Typewriter heading (PageHeading.svelte): --n is the number of characters */
-.type {
-	display: inline-block;
-	vertical-align: bottom;
-	overflow: hidden;
-	white-space: nowrap;
-	animation: typing calc(var(--n) * 60ms) steps(var(--n)) 0.2s both;
-}
-
-@keyframes typing {
-	from {
-		width: 0;
-	}
-	to {
-		width: calc(var(--n) * 1ch);
-	}
-}
-
-.cursor {
-	display: inline-block;
-	width: 0.6ch;
-	height: 1.1em;
-	margin-left: 2px;
-	vertical-align: text-bottom;
-	background: var(--color-matcha);
-	animation: blink 1s steps(1) 8 forwards;
-}
-
-@keyframes blink {
-	0%,
-	49% {
-		opacity: 1;
-	}
-	50%,
-	100% {
-		opacity: 0;
 	}
 }
 
@@ -310,12 +271,10 @@ body {
 		transition: none;
 	}
 
-	.enter,
-	.type {
+	.enter {
 		animation: none;
 	}
 
-	.cursor,
 	.edge-light,
 	.nav-progress {
 		display: none;

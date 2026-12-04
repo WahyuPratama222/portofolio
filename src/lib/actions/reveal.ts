@@ -17,7 +17,9 @@ export function reveal(node: HTMLElement, options: { delay?: number } = {}) {
 				observer.disconnect();
 			}
 		},
-		{ threshold: 0.12 }
+		// Trigger once the element is 40px inside the viewport, no matter how tall it is.
+		// A percentage threshold makes tall sections wait far too long on mobile.
+		{ threshold: 0, rootMargin: '0px 0px -40px 0px' }
 	);
 	observer.observe(node);
 
