@@ -44,7 +44,8 @@
 			<span class="text-matcha">$</span> ./projects
 		</h2>
 
-		<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+		<!-- grid-cols-1 keeps long content from stretching the column on mobile -->
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 			{#each data.featured as project (project.id)}
 				<ProjectCard {project} />
 			{/each}
@@ -67,7 +68,7 @@
 			<span class="text-matcha">$</span> ./certificates
 		</h2>
 
-		<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 			{#each data.certificates as certificate (certificate.id)}
 				<CertificateCard {certificate} />
 			{/each}

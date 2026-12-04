@@ -25,7 +25,7 @@
 </script>
 
 <article
-	class="group border-border bg-bg-card hover:border-matcha/60 relative flex h-full flex-col overflow-hidden rounded-xl border shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_30px_-10px_rgba(138,177,125,0.25)]"
+	class="group border-border bg-bg-card hover:border-matcha/60 relative flex h-full min-w-0 flex-col overflow-hidden rounded-xl border shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_30px_-10px_rgba(138,177,125,0.25)]"
 >
 	<!-- Gold accent line for competition winners -->
 	{#if certificate.isWinner}
@@ -39,30 +39,30 @@
 			<span class="h-3 w-3 rounded-full bg-[#ffbd2e]"></span>
 			<span class="h-3 w-3 rounded-full bg-[#27c93f]"></span>
 		</div>
-		<span class="min-w-0 truncate font-mono text-sm text-white">{fileName}</span>
+		<span class="min-w-0 truncate font-mono text-xs text-white sm:text-sm">{fileName}</span>
 	</div>
 
 	{#if certificate.previewImage}
-		<!-- object-contain so the full certificate stays readable -->
+		<!-- A4 landscape frame; object-contain never crops the certificate -->
 		<img
 			src={certificate.previewImage}
 			alt={certificate.name}
-			class="border-border bg-bg aspect-video w-full border-b object-contain"
+			class="border-border bg-bg aspect-297/210 w-full border-b object-contain"
 			loading="lazy"
 		/>
 	{:else}
 		<div
-			class="border-border bg-bg text-text-muted flex aspect-video w-full items-center justify-center border-b font-mono text-sm"
+			class="border-border bg-bg text-text-muted flex aspect-297/210 w-full items-center justify-center border-b font-mono text-sm"
 		>
 			<span class="text-matcha">$</span>&nbsp;no preview
 		</div>
 	{/if}
 
-	<div class="flex flex-1 flex-col gap-4 p-6">
+	<div class="flex flex-1 flex-col gap-4 p-4 sm:p-6">
 		<div class="space-y-2">
 			<div class="inline-block">
 				<h3
-					class="text-matcha group-hover:text-text relative pb-1 text-xl font-bold tracking-tight transition-colors duration-200"
+					class="text-matcha group-hover:text-text relative pb-1 text-base font-bold tracking-tight wrap-break-word transition-colors duration-200 sm:text-xl"
 				>
 					{certificate.name}
 					<!-- Underline slides in from the left on card hover -->

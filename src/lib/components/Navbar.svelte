@@ -1,6 +1,8 @@
 <script lang="ts">
 	import { goto, replaceState } from '$app/navigation';
 	import { scrollToSection, scrollToTop } from '$lib/utils/scroll';
+	import { slide } from 'svelte/transition';
+	import { prefersReducedMotion } from 'svelte/motion';
 
 	// Controls the mobile dropdown menu
 	let menuOpen = $state(false);
@@ -90,16 +92,19 @@
 				onclick={() => (menuOpen = !menuOpen)}
 				aria-label="Toggle menu"
 				aria-expanded={menuOpen}
-				class="text-matcha cursor-pointer px-2 text-xl"
+				class="text-matcha cursor-pointer px-2 text-xl transition-transform duration-150 active:scale-90"
 			>
 				{menuOpen ? '✕' : '☰'}
 			</button>
 		</div>
 	</nav>
 
-	<!-- Mobile dropdown -->
+	<!-- Mobile dropdown: absolute, so opening or closing it never shifts the page content -->
 	{#if menuOpen}
-		<div class="border-border flex flex-col border-t px-4 py-2 md:hidden">
+		<div
+			transition:slide={{ duration: prefersReducedMotion.current ? 0 : 200 }}
+			class="border-border bg-bg-nav absolute top-full left-0 flex w-full flex-col border-y px-4 py-2 shadow-lg md:hidden"
+		>
 			{#each menuItems as item (item.href)}
 				<a
 					href={item.href}
