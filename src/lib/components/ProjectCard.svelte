@@ -39,19 +39,20 @@
 </script>
 
 <article
-	class="group border-border bg-bg-card hover:border-matcha/60 flex h-full flex-col overflow-hidden rounded-xl border shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_30px_-10px_rgba(138,177,125,0.25)]"
+	class="group border-border bg-bg-card hover:border-matcha/60 flex h-full min-w-0 flex-col overflow-hidden rounded-xl border shadow-xl transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_15px_30px_-10px_rgba(138,177,125,0.25)]"
 >
 	<!-- Terminal title bar -->
 	<div class="border-border bg-bg-nav flex items-center gap-3 border-b px-4 py-3">
-		<div class="flex items-center gap-1.5">
+		<div class="flex shrink-0 items-center gap-1.5">
 			<span class="h-3 w-3 rounded-full bg-[#ff5f56]"></span>
 			<span class="h-3 w-3 rounded-full bg-[#ffbd2e]"></span>
 			<span class="h-3 w-3 rounded-full bg-[#27c93f]"></span>
 		</div>
-		<span class="font-mono text-sm text-white">{fileName}</span>
+		<span class="min-w-0 truncate font-mono text-xs text-white sm:text-sm">{fileName}</span>
 		<!-- Pure green vs yellow -->
 		<span
-			class="ml-auto font-mono text-xs font-semibold {project.status === 'completed'
+			class="ml-auto shrink-0 font-mono text-xs font-semibold whitespace-nowrap {project.status ===
+			'completed'
 				? 'text-[#27c93f]'
 				: 'text-[#ffbd2e]'}"
 		>
@@ -75,12 +76,12 @@
 		</div>
 	{/if}
 
-	<div class="flex flex-1 flex-col gap-5 p-6">
+	<div class="flex flex-1 flex-col gap-5 p-4 sm:p-6">
 		<!-- Title & description, underline slides in from the left on card hover -->
 		<div class="space-y-2">
 			<div class="inline-block">
 				<h3
-					class="text-matcha group-hover:text-text relative pb-1 text-2xl font-bold tracking-tight transition-colors duration-200"
+					class="text-matcha group-hover:text-text relative pb-1 text-xl font-bold tracking-tight wrap-break-word transition-colors duration-200 sm:text-2xl"
 				>
 					{project.name}
 					<span
@@ -111,9 +112,9 @@
 
 		<!-- Bottom part (Role & Stack) -->
 		<div class="mt-auto grid grid-cols-1 gap-4 pt-2">
-			<!-- ROLE -->
+			<!-- ROLE: wraps to a new line when the roles are too long -->
 			<div
-				class="border-border/80 bg-bg/60 flex items-center justify-between rounded-lg border px-3.5 py-2.5 font-mono text-xs"
+				class="border-border/80 bg-bg/60 flex flex-wrap items-center justify-between gap-2 rounded-lg border px-3.5 py-2.5 font-mono text-xs"
 			>
 				<span class="text-text-muted text-[10px] tracking-wider uppercase">Assigned Role</span>
 				<span

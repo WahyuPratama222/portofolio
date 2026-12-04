@@ -28,7 +28,7 @@
 	description="Kumpulan project backend dan web yang pernah saya bangun, lengkap dengan peran, masalah yang diselesaikan, dan tech stack-nya."
 />
 
-<section class="w-full px-6 py-16 md:px-16 lg:px-24">
+<section class="w-full px-4 py-12 sm:px-6 md:px-16 md:py-16 lg:px-24">
 	<PageHeading command="ls ./projects" />
 
 	<!-- GitHub contribution graph: skeleton while loading, hidden if the API fails -->
@@ -36,7 +36,7 @@
 		<div class="border-border bg-bg-card mb-10 h-56 animate-pulse rounded-xl border"></div>
 	{:then contributions}
 		{#if contributions}
-			<div class="mb-10">
+			<div class="mb-10 min-w-0">
 				<GitHubContributions data={contributions} />
 			</div>
 		{/if}
@@ -55,7 +55,7 @@
 					href={href(1, f.value)}
 					data-sveltekit-noscroll
 					aria-current={active ? 'true' : undefined}
-					class="relative -mb-px flex shrink-0 items-center gap-2 rounded-t-lg border px-5 py-2.5 font-semibold transition-all duration-200 {active
+					class="relative -mb-px flex shrink-0 items-center gap-2 rounded-t-lg border px-3 py-2.5 font-semibold transition-all duration-200 sm:px-5 {active
 						? 'border-border border-b-bg-card bg-bg-card text-text'
 						: 'text-text-muted hover:bg-matcha/10 hover:text-matcha border-transparent'}"
 				>
@@ -75,7 +75,8 @@
 	{#if data.items.length === 0}
 		<p class="text-text-muted font-mono">Belum ada project di kategori ini.</p>
 	{:else}
-		<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+		<!-- grid-cols-1 keeps long content from stretching the column on mobile -->
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 			{#each data.items as project, i (project.id)}
 				<div
 					class="h-full {i < 3 ? 'enter' : ''}"

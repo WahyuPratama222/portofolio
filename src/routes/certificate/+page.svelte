@@ -26,7 +26,7 @@
 	description="Sertifikat kursus dan pencapaian lomba yang pernah saya raih, termasuk juara kompetisi."
 />
 
-<section class="w-full px-6 py-16 md:px-16 lg:px-24">
+<section class="w-full px-4 py-12 sm:px-6 md:px-16 md:py-16 lg:px-24">
 	<PageHeading command="ls ./certificates" />
 
 	<!-- Filter: editor-style tabs, the active tab gets a colored top bar -->
@@ -61,7 +61,8 @@
 	{#if data.items.length === 0}
 		<p class="text-text-muted font-mono">Belum ada sertifikat di kategori ini.</p>
 	{:else}
-		<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+		<!-- grid-cols-1 keeps long file names from stretching the column on mobile -->
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 			{#each data.items as certificate, i (certificate.id)}
 				<div
 					class="h-full {i < 3 ? 'enter' : ''}"

@@ -12,7 +12,7 @@
 
 <Seo description="Catatan belajar seputar backend, database, dan tools sehari-hari." />
 
-<section class="w-full px-6 py-16 md:px-16 lg:px-24">
+<section class="w-full px-4 py-12 sm:px-6 md:px-16 md:py-16 lg:px-24">
 	<PageHeading command="ls ./blog" />
 
 	<!-- Single editor-style tab, same look as the Project and Certificate pages -->
@@ -37,10 +37,11 @@
 	</div>
 
 	{#if data.posts.length}
-		<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+		<!-- grid-cols-1 keeps long content from stretching the column on mobile -->
+		<div class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
 			{#each data.posts as post, i (post.slug)}
 				<div
-					class="h-full {i < 3 ? 'enter' : ''}"
+					class="h-full min-w-0 {i < 3 ? 'enter' : ''}"
 					style={i < 3 ? `animation-delay: ${250 + i * 90}ms` : undefined}
 					use:reveal={{ delay: (i % 3) * 90 }}
 				>
