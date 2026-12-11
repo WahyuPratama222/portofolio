@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { reveal } from '$lib/actions/reveal';
+	import { fade } from '$lib/actions/fade';
 	import type { getAllExperiences } from '$lib/server/queries/experiences';
 
 	type Experience = Awaited<ReturnType<typeof getAllExperiences>>[number];
@@ -144,11 +144,10 @@
 	const locationLabel = { remote: 'Remote', onsite: 'Onsite', hybrid: 'Hybrid' } as const;
 </script>
 
-<!-- The content is always rendered (never hidden behind an {#if}), so the section keeps a stable
-     height. That keeps anchor links accurate and lets search engines read it.
-     The scroll animation lives on the inner wrapper. -->
+<!-- Content is always rendered (never hidden behind an {#if}), so anchor links stay accurate and
+     search engines can read it. Only the first three cards fade in, each on its own. -->
 <section id="about" class="w-full scroll-mt-6 px-6 py-16 md:px-16 lg:px-24">
-	<div use:reveal>
+	<div>
 		<h2 class="text-text mb-8 text-2xl font-bold">
 			<span class="text-matcha">$</span> ./about_me
 		</h2>
@@ -156,6 +155,7 @@
 		<div class="grid gap-6 lg:grid-cols-3">
 			<!-- 1. WHOAMI: short bio + quick facts -->
 			<div
+				use:fade
 				class="border-border bg-bg-card hover:border-matcha/40 relative flex flex-col overflow-hidden rounded-xl border shadow-lg transition-colors duration-300 lg:col-span-2"
 			>
 				<!-- Decorative glow (radial gradient, cheaper than a blur filter) -->
@@ -208,6 +208,7 @@
 
 			<!-- 2. BEYOND CODE -->
 			<div
+				use:fade
 				class="border-border bg-bg-card hover:border-matcha/40 flex flex-col overflow-hidden rounded-xl border shadow-lg transition-colors duration-300"
 			>
 				<div class="border-border bg-bg-nav flex items-center gap-3 border-b px-4 py-3">
@@ -245,6 +246,7 @@
 
 			<!-- 3. EXPERIENCE (from the database): each entry is its own card, side by side -->
 			<div
+				use:fade
 				class="border-border bg-bg-card hover:border-matcha/40 flex flex-col overflow-hidden rounded-xl border shadow-lg transition-colors duration-300 lg:col-span-3"
 			>
 				<div class="border-border bg-bg-nav flex items-center gap-3 border-b px-4 py-3">
@@ -344,7 +346,7 @@
 				</div>
 			</div>
 
-			<!-- 4. TECH STACK: grouped by category, icon tiles -->
+			<!-- 4. TECH STACK: grouped by category, compact chips, no animation -->
 			<div
 				class="border-border bg-bg-card hover:border-matcha/40 flex flex-col overflow-hidden rounded-xl border shadow-lg transition-colors duration-300 lg:col-span-3"
 			>
@@ -368,41 +370,28 @@
 					<div class="divide-border/70 divide-y">
 						{#each stack as group (group.title)}
 							<div
-								class="grid gap-5 py-6 contain-[layout_paint] first:pt-0 last:pb-0 md:grid-cols-[13rem_1fr]"
+								class="grid gap-3 py-4 first:pt-0 last:pb-0 md:grid-cols-[13rem_1fr] md:items-center"
 							>
-								<!-- Category: emoji tile, name, and how many tools it holds -->
-								<div class="flex items-center gap-3">
-									<span
-										class="border-matcha/30 bg-matcha/10 flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border text-xl leading-none"
-									>
-										{group.emoji}
-									</span>
-									<p class="text-lg leading-none font-bold text-white">
-										{group.title}
-									</p>
-								</div>
+								<p class="flex items-center gap-2 font-bold text-white">
+									<span>{group.emoji}</span>{group.title}
+								</p>
 
-								<div class="flex flex-wrap gap-x-3 gap-y-5">
+								<div class="flex flex-wrap gap-2">
 									{#each group.items as tool (tool.name)}
-										<div class="flex w-20 flex-col items-center gap-2">
-											<div
-												class="border-border bg-bg flex h-14 w-14 items-center justify-center rounded-2xl border sm:h-16 sm:w-16"
-											>
-												<img
-													src={tool.icon}
-													alt={tool.name}
-													width="32"
-													height="32"
-													loading="lazy"
-													decoding="async"
-													onerror={hideBroken}
-													class="h-7 w-7 sm:h-8 sm:w-8"
-												/>
-											</div>
-											<span class="text-text-muted text-center font-mono text-xs font-medium"
-												>{tool.name}</span
-											>
-										</div>
+										<span
+											class="border-border bg-bg text-text inline-flex items-center gap-2 rounded-md border px-3 py-1.5 font-mono text-xs"
+										>
+											<img
+												src={tool.icon}
+												alt=""
+												width="16"
+												height="16"
+												decoding="async"
+												onerror={hideBroken}
+												class="h-4 w-4"
+											/>
+											{tool.name}
+										</span>
 									{/each}
 								</div>
 							</div>
